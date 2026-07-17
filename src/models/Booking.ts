@@ -5,8 +5,9 @@ const BookingSchema = new mongoose.Schema({
     date: { type: String, required: true },
     time: { type: String, required: true },
     gameType: { type: String, required: true },
-    status: { type: String, enum: ['PENDING', 'PAID', 'CANCELLED'], default: 'PENDING' },
+    status: { type: String, enum: ['PENDING', 'PAID', 'VERIFIED', 'CANCELLED'], default: 'PENDING' },
     amount: { type: Number, required: true },
+    bookingCode: { type: String, unique: true, sparse: true },
     createdAt: { type: Date, default: Date.now },
 });
 

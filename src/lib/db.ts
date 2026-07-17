@@ -1,6 +1,6 @@
-import mongoose from 'mongoose';
+import mongoose from "mongoose";
 
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/gamehouse_erp';
+const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/gamehouse_erp' || 'mongodb+srv://hotr:S6JRHelfPB6dZx11@atlascluster.vqlvx8v.mongodb.net/?appName=AtlasCluster';
 
 if (!MONGODB_URI) {
   throw new Error('Please define the MONGODB_URI environment variable inside .env.local');
@@ -26,7 +26,7 @@ async function connectDB() {
       return mongoose;
     });
   }
-  
+
   try {
     cached.conn = await cached.promise;
   } catch (e) {
